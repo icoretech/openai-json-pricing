@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:25:25.067671Z",
+  "generated_at": "2026-12-02T22:55:21.270641Z",
   "models": {
     "chat-latest": {
       "categories": [
@@ -2365,6 +2365,8 @@
             "output": 100.0
           },
           "long_context": {
+            "cache_write_12h": 100.0,
+            "cache_write_30m": 50.0,
             "cached_input": 4.0,
             "input": 40.0,
             "output": 150.0
