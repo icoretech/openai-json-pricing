@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:40:33.539730Z",
+  "generated_at": "2026-12-11T19:30:22.431264Z",
   "models": {
     "chat-latest": {
       "categories": [
@@ -521,7 +521,7 @@
           },
           "flex": {
             "provenance": {
-              "evidence_sha256": "ed5b09c37156b7affb366590014022fb743630134b88b70ad704417a29ff6470",
+              "evidence_sha256": "3a550ce7553e58a38e858f731ac46cb5c000c49f76ba96cb72b7ef9b790e631f",
               "locator": "gpt-5.1/flex/context"
             },
             "status": "uniform"
@@ -595,7 +595,7 @@
           },
           "flex": {
             "provenance": {
-              "evidence_sha256": "ed5b09c37156b7affb366590014022fb743630134b88b70ad704417a29ff6470",
+              "evidence_sha256": "3a550ce7553e58a38e858f731ac46cb5c000c49f76ba96cb72b7ef9b790e631f",
               "locator": "gpt-5.2/flex/context"
             },
             "status": "uniform"
@@ -759,14 +759,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "408c918716841b6fccbe946e2aecb08cd66095f5d20843b6f065234d001b3cc6",
-              "locator": "gpt-5.4/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -810,23 +802,6 @@
             "cached_input": 0.5,
             "input": 5.0,
             "output": 30.0
-          }
-        },
-        "flex": {
-          "default": {
-            "cached_input": 0.13,
-            "input": 1.25,
-            "output": 7.5
-          },
-          "long_context": {
-            "cached_input": 0.25,
-            "input": 2.5,
-            "output": 11.25
-          },
-          "short_context": {
-            "cached_input": 0.13,
-            "input": 1.25,
-            "output": 7.5
           }
         },
         "standard": {
@@ -875,7 +850,7 @@
           },
           "flex": {
             "provenance": {
-              "evidence_sha256": "ed5b09c37156b7affb366590014022fb743630134b88b70ad704417a29ff6470",
+              "evidence_sha256": "3a550ce7553e58a38e858f731ac46cb5c000c49f76ba96cb72b7ef9b790e631f",
               "locator": "gpt-5.4-mini/flex/context"
             },
             "status": "uniform"
@@ -942,7 +917,7 @@
           },
           "flex": {
             "provenance": {
-              "evidence_sha256": "ed5b09c37156b7affb366590014022fb743630134b88b70ad704417a29ff6470",
+              "evidence_sha256": "3a550ce7553e58a38e858f731ac46cb5c000c49f76ba96cb72b7ef9b790e631f",
               "locator": "gpt-5.4-nano/flex/context"
             },
             "status": "uniform"
@@ -1001,14 +976,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "c4f7bf30940ba89b19dd2aa2ccecda01bc2e4879dbd332192f01170bbc747044",
-              "locator": "gpt-5.4-pro/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -1023,20 +990,6 @@
       "model": "gpt-5.4-pro",
       "prices": {
         "batch": {
-          "default": {
-            "input": 15.0,
-            "output": 90.0
-          },
-          "long_context": {
-            "input": 30.0,
-            "output": 135.0
-          },
-          "short_context": {
-            "input": 15.0,
-            "output": 90.0
-          }
-        },
-        "flex": {
           "default": {
             "input": 15.0,
             "output": 90.0
@@ -1093,14 +1046,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "2267f5f538d077c1f656519f585d16e7f909d7595758f2d7a85511e5a9fe64f8",
-              "locator": "gpt-5.5/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -1144,23 +1089,6 @@
             "cached_input": 1.25,
             "input": 12.5,
             "output": 75.0
-          }
-        },
-        "flex": {
-          "default": {
-            "cached_input": 0.25,
-            "input": 2.5,
-            "output": 15.0
-          },
-          "long_context": {
-            "cached_input": 0.5,
-            "input": 5.0,
-            "output": 22.5
-          },
-          "short_context": {
-            "cached_input": 0.25,
-            "input": 2.5,
-            "output": 15.0
           }
         },
         "standard": {
@@ -1242,14 +1170,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "859be972d9874f40feeaee26fe7ea578e869a7d5b0e76ab39829911d0a079730",
-              "locator": "gpt-5.5-pro/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -1264,19 +1184,6 @@
       "model": "gpt-5.5-pro",
       "prices": {
         "batch": {
-          "default": {
-            "input": 15.0,
-            "output": 90.0
-          },
-          "long_context": {
-            "available": false
-          },
-          "short_context": {
-            "input": 15.0,
-            "output": 90.0
-          }
-        },
-        "flex": {
           "default": {
             "input": 15.0,
             "output": 90.0
@@ -1377,14 +1284,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-5.6-luna/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -1444,29 +1343,6 @@
             "output": 2.4
           }
         },
-        "flex": {
-          "default": {
-            "cache_write_12h": 0.25,
-            "cache_write_30m": 0.125,
-            "cached_input": 0.01,
-            "input": 0.1,
-            "output": 0.6
-          },
-          "long_context": {
-            "cache_write_12h": 0.5,
-            "cache_write_30m": 0.25,
-            "cached_input": 0.02,
-            "input": 0.2,
-            "output": 0.9
-          },
-          "short_context": {
-            "cache_write_12h": 0.25,
-            "cache_write_30m": 0.125,
-            "cached_input": 0.01,
-            "input": 0.1,
-            "output": 0.6
-          }
-        },
         "standard": {
           "default": {
             "cache_write_12h": 0.5,
@@ -1516,14 +1392,6 @@
             "provenance": {
               "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
               "locator": "gpt-5.6-sol/fast/context"
-            },
-            "status": "known"
-          },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-5.6-sol/flex/context"
             },
             "status": "known"
           },
@@ -1586,29 +1454,6 @@
             "output": 60.0
           }
         },
-        "flex": {
-          "default": {
-            "cache_write_12h": 6.25,
-            "cache_write_30m": 3.125,
-            "cached_input": 0.25,
-            "input": 2.5,
-            "output": 15.0
-          },
-          "long_context": {
-            "cache_write_12h": 12.5,
-            "cache_write_30m": 6.25,
-            "cached_input": 0.5,
-            "input": 5.0,
-            "output": 22.5
-          },
-          "short_context": {
-            "cache_write_12h": 6.25,
-            "cache_write_30m": 3.125,
-            "cached_input": 0.25,
-            "input": 2.5,
-            "output": 15.0
-          }
-        },
         "standard": {
           "default": {
             "cache_write_12h": 12.5,
@@ -1658,14 +1503,6 @@
             "provenance": {
               "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
               "locator": "gpt-5.6-terra/fast/context"
-            },
-            "status": "known"
-          },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-5.6-terra/flex/context"
             },
             "status": "known"
           },
@@ -1728,29 +1565,6 @@
             "output": 24.0
           }
         },
-        "flex": {
-          "default": {
-            "cache_write_12h": 2.5,
-            "cache_write_30m": 1.25,
-            "cached_input": 0.1,
-            "input": 1.0,
-            "output": 6.0
-          },
-          "long_context": {
-            "cache_write_12h": 5.0,
-            "cache_write_30m": 2.5,
-            "cached_input": 0.2,
-            "input": 2.0,
-            "output": 9.0
-          },
-          "short_context": {
-            "cache_write_12h": 2.5,
-            "cache_write_30m": 1.25,
-            "cached_input": 0.1,
-            "input": 1.0,
-            "output": 6.0
-          }
-        },
         "standard": {
           "default": {
             "cache_write_12h": 5.0,
@@ -1800,14 +1614,6 @@
             "provenance": {
               "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
               "locator": "gpt-6-astra/fast/context"
-            },
-            "status": "known"
-          },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6-astra/flex/context"
             },
             "status": "known"
           },
@@ -1876,29 +1682,6 @@
             "cached_input": 2.0,
             "input": 20.0,
             "output": 100.0
-          }
-        },
-        "flex": {
-          "default": {
-            "cache_write_12h": 12.5,
-            "cache_write_30m": 6.25,
-            "cached_input": 0.5,
-            "input": 5.0,
-            "output": 25.0
-          },
-          "long_context": {
-            "cache_write_12h": 25.0,
-            "cache_write_30m": 12.5,
-            "cached_input": 1.0,
-            "input": 10.0,
-            "output": 37.5
-          },
-          "short_context": {
-            "cache_write_12h": 12.5,
-            "cache_write_30m": 6.25,
-            "cached_input": 0.5,
-            "input": 5.0,
-            "output": 25.0
           }
         },
         "standard": {
@@ -2156,14 +1939,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6-luna/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -2221,29 +1996,6 @@
             "cached_input": 0.02,
             "input": 0.2,
             "output": 1.0
-          }
-        },
-        "flex": {
-          "default": {
-            "cache_write_12h": 0.125,
-            "cache_write_30m": 0.0625,
-            "cached_input": 0.005,
-            "input": 0.05,
-            "output": 0.25
-          },
-          "long_context": {
-            "cache_write_12h": 0.25,
-            "cache_write_30m": 0.125,
-            "cached_input": 0.01,
-            "input": 0.1,
-            "output": 0.375
-          },
-          "short_context": {
-            "cache_write_12h": 0.125,
-            "cache_write_30m": 0.0625,
-            "cached_input": 0.005,
-            "input": 0.05,
-            "output": 0.25
           }
         },
         "standard": {
@@ -2357,14 +2109,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6-sol/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -2424,29 +2168,6 @@
             "output": 20.0
           }
         },
-        "flex": {
-          "default": {
-            "cache_write_12h": 2.5,
-            "cache_write_30m": 1.25,
-            "cached_input": 0.1,
-            "input": 1.0,
-            "output": 5.0
-          },
-          "long_context": {
-            "cache_write_12h": 5.0,
-            "cache_write_30m": 2.5,
-            "cached_input": 0.2,
-            "input": 2.0,
-            "output": 7.5
-          },
-          "short_context": {
-            "cache_write_12h": 2.5,
-            "cache_write_30m": 1.25,
-            "cached_input": 0.1,
-            "input": 1.0,
-            "output": 5.0
-          }
-        },
         "standard": {
           "default": {
             "cache_write_12h": 5.0,
@@ -2496,14 +2217,6 @@
             "provenance": {
               "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
               "locator": "gpt-6.1-sol/fast/context"
-            },
-            "status": "known"
-          },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6.1-sol/flex/context"
             },
             "status": "known"
           },
@@ -2572,29 +2285,6 @@
             "cached_input": 0.2,
             "input": 4.0,
             "output": 20.0
-          }
-        },
-        "flex": {
-          "default": {
-            "cache_write_12h": 2.5,
-            "cache_write_30m": 1.25,
-            "cached_input": 0.05,
-            "input": 1.0,
-            "output": 5.0
-          },
-          "long_context": {
-            "cache_write_12h": 5.0,
-            "cache_write_30m": 2.5,
-            "cached_input": 0.1,
-            "input": 2.0,
-            "output": 7.5
-          },
-          "short_context": {
-            "cache_write_12h": 2.5,
-            "cache_write_30m": 1.25,
-            "cached_input": 0.05,
-            "input": 1.0,
-            "output": 5.0
           }
         },
         "standard": {
@@ -2750,14 +2440,6 @@
             },
             "status": "known"
           },
-          "flex": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6.1-terra/flex/context"
-            },
-            "status": "known"
-          },
           "standard": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
@@ -2815,29 +2497,6 @@
             "cached_input": 0.1,
             "input": 2.0,
             "output": 10.0
-          }
-        },
-        "flex": {
-          "default": {
-            "cache_write_12h": 1.25,
-            "cache_write_30m": 0.625,
-            "cached_input": 0.025,
-            "input": 0.5,
-            "output": 2.5
-          },
-          "long_context": {
-            "cache_write_12h": 2.5,
-            "cache_write_30m": 1.25,
-            "cached_input": 0.05,
-            "input": 1.0,
-            "output": 3.75
-          },
-          "short_context": {
-            "cache_write_12h": 1.25,
-            "cache_write_30m": 0.625,
-            "cached_input": 0.025,
-            "input": 0.5,
-            "output": 2.5
           }
         },
         "standard": {
@@ -2900,19 +2559,11 @@
             },
             "status": "known"
           },
-          "ultrafast_list": {
+          "ultrafast": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
               "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6.2-astra/ultrafast_list/context"
-            },
-            "status": "known"
-          },
-          "ultrafast_promotion": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6.2-astra/ultrafast_promotion/context"
+              "locator": "gpt-6.2-astra/ultrafast/context"
             },
             "status": "known"
           }
@@ -2990,30 +2641,7 @@
             "output": 40.0
           }
         },
-        "ultrafast_list": {
-          "default": {
-            "cache_write_12h": 120.0,
-            "cache_write_30m": 60.0,
-            "cached_input": 2.4,
-            "input": 48.0,
-            "output": 240.0
-          },
-          "long_context": {
-            "cache_write_12h": 240.0,
-            "cache_write_30m": 120.0,
-            "cached_input": 4.8,
-            "input": 96.0,
-            "output": 360.0
-          },
-          "short_context": {
-            "cache_write_12h": 120.0,
-            "cache_write_30m": 60.0,
-            "cached_input": 2.4,
-            "input": 48.0,
-            "output": 240.0
-          }
-        },
-        "ultrafast_promotion": {
+        "ultrafast": {
           "default": {
             "cache_write_12h": 60.0,
             "cache_write_30m": 30.0,
@@ -3036,27 +2664,6 @@
             "output": 120.0
           }
         }
-      },
-      "pricing_applicability": {
-        "tiers": {
-          "ultrafast_list": {
-            "effective_at": "2027-03-01T08:00:00Z",
-            "effective_until": null,
-            "mode": "effective",
-            "reason": "time_conditioned",
-            "status": "supported",
-            "timezone": "America/Los_Angeles"
-          },
-          "ultrafast_promotion": {
-            "effective_at": null,
-            "effective_until": "2027-03-01T08:00:00Z",
-            "mode": "effective",
-            "reason": "time_conditioned",
-            "status": "supported",
-            "timezone": "America/Los_Angeles"
-          }
-        },
-        "version": 1
       },
       "pricing_type": "per_1m_tokens",
       "pricing_types": [
@@ -3237,19 +2844,11 @@
             },
             "status": "known"
           },
-          "ultrafast_list": {
+          "ultrafast": {
             "long_context_input_tokens_gt": 272000,
             "provenance": {
               "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6.2-sol/ultrafast_list/context"
-            },
-            "status": "known"
-          },
-          "ultrafast_promotion": {
-            "long_context_input_tokens_gt": 272000,
-            "provenance": {
-              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
-              "locator": "gpt-6.2-sol/ultrafast_promotion/context"
+              "locator": "gpt-6.2-sol/ultrafast/context"
             },
             "status": "known"
           }
@@ -3327,30 +2926,7 @@
             "output": 10.0
           }
         },
-        "ultrafast_list": {
-          "default": {
-            "cache_write_12h": 30.0,
-            "cache_write_30m": 15.0,
-            "cached_input": 0.6,
-            "input": 12.0,
-            "output": 60.0
-          },
-          "long_context": {
-            "cache_write_12h": 60.0,
-            "cache_write_30m": 30.0,
-            "cached_input": 1.2,
-            "input": 24.0,
-            "output": 90.0
-          },
-          "short_context": {
-            "cache_write_12h": 30.0,
-            "cache_write_30m": 15.0,
-            "cached_input": 0.6,
-            "input": 12.0,
-            "output": 60.0
-          }
-        },
-        "ultrafast_promotion": {
+        "ultrafast": {
           "default": {
             "cache_write_12h": 15.0,
             "cache_write_30m": 7.5,
@@ -3373,27 +2949,6 @@
             "output": 30.0
           }
         }
-      },
-      "pricing_applicability": {
-        "tiers": {
-          "ultrafast_list": {
-            "effective_at": "2027-03-01T08:00:00Z",
-            "effective_until": null,
-            "mode": "effective",
-            "reason": "time_conditioned",
-            "status": "supported",
-            "timezone": "America/Los_Angeles"
-          },
-          "ultrafast_promotion": {
-            "effective_at": null,
-            "effective_until": "2027-03-01T08:00:00Z",
-            "mode": "effective",
-            "reason": "time_conditioned",
-            "status": "supported",
-            "timezone": "America/Los_Angeles"
-          }
-        },
-        "version": 1
       },
       "pricing_type": "per_1m_tokens",
       "pricing_types": [
@@ -3478,6 +3033,122 @@
           }
         },
         "version": 1
+      },
+      "pricing_type": "per_1m_tokens",
+      "pricing_types": [
+        "per_1m_tokens"
+      ]
+    },
+    "gpt-6.3-astra": {
+      "categories": [
+        "language_model",
+        "realtime_audio"
+      ],
+      "category": "language_model",
+      "context_pricing": {
+        "tiers": {
+          "batch": {
+            "long_context_input_tokens_gt": 272000,
+            "provenance": {
+              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
+              "locator": "gpt-6.3-astra/batch/context"
+            },
+            "status": "known"
+          },
+          "fast": {
+            "long_context_input_tokens_gt": 272000,
+            "provenance": {
+              "evidence_sha256": "958ec764f75da3ab4dacab92a0c5ce3d9beb5d259c254a7e312955cc817d8a03",
+              "locator": "gpt-6.3-astra/fast/context"
+            },
+            "status": "known"
+          },
+          "standard": {
+            "long_context_input_tokens_gt": 272000,
+            "provenance": {
+              "evidence_sha256": "7da5564f5c1df51c1a088df99722f5d99b3053df1a7b1fe92f68d6056e659ddc",
+              "locator": "gpt-6.3-astra/standard/context"
+            },
+            "status": "known"
+          }
+        },
+        "version": 1
+      },
+      "model": "gpt-6.3-astra",
+      "prices": {
+        "batch": {
+          "default": {
+            "cache_write_12h": 10.0,
+            "cache_write_30m": 5.0,
+            "cached_input": 0.2,
+            "input": 4.0,
+            "output": 20.0
+          },
+          "long_context": {
+            "cache_write_12h": 20.0,
+            "cache_write_30m": 10.0,
+            "cached_input": 0.4,
+            "input": 8.0,
+            "output": 30.0
+          },
+          "short_context": {
+            "cache_write_12h": 10.0,
+            "cache_write_30m": 5.0,
+            "cached_input": 0.2,
+            "input": 4.0,
+            "output": 20.0
+          }
+        },
+        "fast": {
+          "default": {
+            "cache_write_12h": 40.0,
+            "cache_write_30m": 20.0,
+            "cached_input": 0.8,
+            "input": 16.0,
+            "output": 80.0
+          },
+          "long_context": {
+            "cache_write_12h": 80.0,
+            "cache_write_30m": 40.0,
+            "cached_input": 1.6,
+            "input": 32.0,
+            "output": 120.0
+          },
+          "short_context": {
+            "cache_write_12h": 40.0,
+            "cache_write_30m": 20.0,
+            "cached_input": 0.8,
+            "input": 16.0,
+            "output": 80.0
+          }
+        },
+        "standard": {
+          "audio": {
+            "cached_input": 0.4,
+            "input": 8.0
+          },
+          "default": {
+            "cache_write_12h": 20.0,
+            "cache_write_30m": 10.0,
+            "cached_input": 0.4,
+            "input": 8.0,
+            "output": 40.0
+          },
+          "long_context": {
+            "cache_write_12h": 40.0,
+            "cache_write_30m": 20.0,
+            "cached_input": 0.8,
+            "input": 16.0,
+            "output": 60.0
+          },
+          "short_context": {
+            "cache_write_12h": 20.0,
+            "cache_write_30m": 10.0,
+            "cached_input": 0.4,
+            "input": 8.0,
+            "output": 40.0
+          }
+        }
       },
       "pricing_type": "per_1m_tokens",
       "pricing_types": [
@@ -4263,7 +3934,7 @@
       ]
     }
   },
-  "models_count": 73,
+  "models_count": 74,
   "schema_version": 2,
   "source": "openai_official_pricing_page",
   "source_url": "https://developers.openai.com/api/docs/pricing",
@@ -4342,6 +4013,22 @@
       ],
       "tool": "File search"
     },
+    "video-understanding": {
+      "amounts": [],
+      "details": "Frames and audio",
+      "price": null,
+      "price_semantics": "first listed rate; consult rates for billing conditions",
+      "pricing": "Model input rates No additional fee per call",
+      "rates": [
+        {
+          "amounts": [],
+          "details": "Frames and audio",
+          "pricing": "Model input rates No additional fee per call",
+          "tool": "Video understanding"
+        }
+      ],
+      "tool": "Video understanding"
+    },
     "web-search": {
       "amounts": [
         10.0
@@ -4379,5 +4066,5 @@
       "tool": "Web search"
     }
   },
-  "tools_count": 4
+  "tools_count": 5
 }
