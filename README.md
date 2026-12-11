@@ -85,6 +85,18 @@ with identical rates and availability. Tier aliases such as `fast` and `priority
 must agree in both prices and rule semantics before a consumer coalesces them.
 An unavailable price row is distinct from an unknown applicability rule.
 
+### Conditional token rates
+
+For GPT-6.3 Astra, use the published Standard, Fast or Batch rates. Its long-context rates apply above 272,000 input tokens. Only use Ultrafast for models that list it. When a model has both `ultrafast_promotion` and `ultrafast_list`, select one by request time before choosing the context band. For GPT-6.2 Astra and Sol the list rate starts at 00:00 Pacific on March 1, 2027 (`2027-03-01T08:00:00Z`) and costs six times Standard. [OpenAI pricing](https://developers.openai.com/api/docs/pricing#text-tokens)
+
+On eligible models, `background_2h` and `background_8h` show model token rates 30% and 40% below Standard, respectively. Their applicability rules use `status: "unsupported"` and `mode: "skip"` so generic importers leave them out. These keys describe [discounted completion windows](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows). They are not API service tiers.
+
+A window requires a Responses request with `background: true`, `background_options.completion_window` set to `2h` or `8h`, and `stream` false or omitted. Processing must be Standard. Use `service_tier: "default"` or confirm that `"auto"` selected Standard. A background request alone does not establish a discount.
+
+### Audio and video input
+
+An input-only `prices.standard.audio` bucket carries `input` and `cached_input` per million tokens. It does not specify output pricing or a duration conversion. For `tools.video-understanding`, `price: null` and empty `amounts` mean there is no separate per-call fee. Frames and audio still incur model input charges. Count repeated reads as described in [OpenAI pricing](https://developers.openai.com/api/docs/pricing#built-in-tools).
+
 ### GPT-Live session duration
 
 For GPT-Live voice sessions, `prices.standard.default.active_rate` and `standby_rate` are USD per minute. OpenAI bills by the second. Count standby seconds only while a WebRTC session has paused inference. The `session.paused` and `session.resumed` events mark the interval. Silence alone does not establish a pause. [Official pricing](https://developers.openai.com/api/docs/pricing#live-session-duration) · [Session guide](https://developers.openai.com/api/docs/guides/live-conversations#managing-idle-sessions)
