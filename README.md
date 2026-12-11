@@ -89,9 +89,16 @@ An unavailable price row is distinct from an unknown applicability rule.
 
 For GPT-6.3 Astra, use the published Standard, Fast or Batch rates. Its long-context rates apply above 272,000 input tokens. Only use Ultrafast for models that list it. When a model has both `ultrafast_promotion` and `ultrafast_list`, select one by request time before choosing the context band. For GPT-6.2 Astra and Sol the list rate starts at 00:00 Pacific on March 1, 2027 (`2027-03-01T08:00:00Z`) and costs six times Standard. [OpenAI pricing](https://developers.openai.com/api/docs/pricing#text-tokens)
 
-On eligible models, `background_2h` and `background_8h` show model token rates 30% and 40% below Standard, respectively. Their applicability rules use `status: "unsupported"` and `mode: "skip"` so generic importers leave them out. These keys describe [discounted completion windows](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows). They are not API service tiers.
+The catalog lists [discounted completion windows](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows) for `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra` and `gpt-6-luna`. For each window below, the key in `prices` has a matching entry in `pricing_applicability.tiers`.
 
-A window requires a Responses request with `background: true`, `background_options.completion_window` set to `2h` or `8h`, and `stream` false or omitted. Processing must be Standard. Use `service_tier: "default"` or confirm that `"auto"` selected Standard. A background request alone does not establish a discount.
+| Catalog key | `background_options.completion_window` | Discount from Standard | `reason` |
+| --- | --- | --- | --- |
+| `background_2h` | `2h` | 30% | `standard_background_2h_30_percent_off` |
+| `background_8h` | `8h` | 40% | `standard_background_8h_40_percent_off` |
+
+Both windows require a Responses API request with `background: true`, the exact window above, and `stream` false or omitted. Processing must be Standard. Set `service_tier` to `"default"` or confirm that `"auto"` selected Standard. Do not send the catalog keys as API service tiers.
+
+Schema 2 records the discounted rates for reference. It does not evaluate request eligibility. Both rules have `status: "unsupported"` and `mode: "skip"`. Generic importers must skip these rates and must never apply them to ordinary Standard, Flex or Batch requests.
 
 ### Audio and video input
 
