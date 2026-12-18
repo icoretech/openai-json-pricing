@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:50:23.610948Z",
+  "generated_at": "2026-12-18T16:25:28.827180Z",
   "models": {
     "chat-latest": {
       "categories": [
@@ -4193,6 +4193,37 @@
         "version": 1
       }
     },
+    "gpt-live-1.2": {
+      "categories": [
+        "realtime_audio"
+      ],
+      "category": "realtime_audio",
+      "model": "gpt-live-1.2",
+      "prices": {
+        "standard": {
+          "default": {
+            "active_audio_and_video_rate": 0.07,
+            "active_rate": 0.05,
+            "price_per_minute": 0.05,
+            "standby_rate": 0.02
+          }
+        }
+      },
+      "pricing_type": "per_minute",
+      "pricing_types": [
+        "per_minute"
+      ],
+      "session_billing": {
+        "billing_increment_seconds": 1,
+        "currency": "USD",
+        "rate_unit": "minute",
+        "standby_requires": {
+          "inference": "paused",
+          "transport": "webrtc"
+        },
+        "version": 1
+      }
+    },
     "gpt-live-transcribe": {
       "categories": [
         "audio_transcription"
@@ -4668,7 +4699,7 @@
       ]
     }
   },
-  "models_count": 77,
+  "models_count": 78,
   "schema_version": 2,
   "source": "openai_official_pricing_page",
   "source_url": "https://developers.openai.com/api/docs/pricing",
