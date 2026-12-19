@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "version": 1,
+  "currency": "USD",
+  "pricing_type": "per_minute",
+  "tier": "standard",
+  "audio_transcription": {
+    "buckets": {
+      "transcription": ["estimate_only", "legacy", "split"],
+      "transcription_+_diarization": ["legacy", "split"],
+      "live_transcription": ["estimate_only"],
+      "live_translation": ["estimate_only"]
+    },
+    "layouts": {
+      "estimate_only": ["estimated_cost"],
+      "legacy": ["input", "output", "estimated_cost"],
+      "split": ["audio_input", "text_input", "text_output", "estimated_cost"]
+    },
+    "units": {
+      "input": "per_1m_tokens",
+      "output": "per_1m_tokens",
+      "audio_input": "per_1m_tokens",
+      "text_input": "per_1m_tokens",
+      "text_output": "per_1m_tokens",
+      "estimated_cost": "per_minute"
+    },
+    "legacy_to_split": {"input": "text_input", "output": "text_output"},
+    "estimate_additive": false
+  },
+  "realtime_audio": {
+    "bucket": "default",
+    "session_billing_version": 1,
+    "billing_increment_seconds": 1,
+    "units": {
+      "price_per_minute": "per_minute",
+      "active_rate": "per_minute",
+      "active_audio_and_video_rate": "per_minute",
+      "standby_rate": "per_minute"
+    },
+    "active_audio_alias": "price_per_minute",
+    "standby_requires": {"transport": "webrtc", "inference": "paused"},
+    "active_audio_and_video_rate": {
+      "requires": {"inference": "active", "caller_sharing_video": true},
+      "includes": "active_rate",
+      "unknown_video_duration": "exact_cost_unavailable"
+    },
+    "separate_charges": ["backend_model", "tools"]
+  }
+}

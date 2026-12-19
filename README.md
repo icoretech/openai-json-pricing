@@ -104,34 +104,47 @@ Schema 2 records the discounted rates for reference. It does not evaluate reques
 
 An input-only `prices.standard.audio` bucket carries `input` and `cached_input` per million tokens. It does not specify output pricing or a duration conversion. For `tools.video-understanding`, `price: null` and empty `amounts` mean there is no separate per-call fee. Frames and audio still incur model input charges. Count repeated reads as described in [OpenAI pricing](https://developers.openai.com/api/docs/pricing#built-in-tools).
 
+### Transcription and speech
+
+[Machine-readable billing units](https://icoretech.github.io/openai-json-pricing/billing-units.json) describe schema-2 `per_minute` records in `prices.standard`. Match the category, bucket and exact field set before choosing units. The companion file has its own version and contains no prices. Existing readers can continue fetching `pricing.json` alone.
+
+For `audio_transcription`, the `transcription` and `transcription_+_diarization` buckets can mix units. The model's `per_minute` label describes the estimate only.
+
+| Current field | Legacy field | Unit |
+| --- | --- | --- |
+| `audio_input` | absent | USD per million audio input tokens |
+| `text_input` | `input` | USD per million text input tokens |
+| `text_output` | `output` | USD per million text output tokens |
+| `estimated_cost` | `estimated_cost` | estimated USD per minute |
+
+With complete counters, multiply each token count by its matching rate, sum the products and divide by 1,000,000. For a duration estimate, multiply minutes by `estimated_cost`. Never add the estimate to token charges. [Speech and transcription](https://developers.openai.com/api/docs/pricing#transcription-and-speech) · [Token units](https://developers.openai.com/api/docs/models/gpt-4o-transcribe)
+
+Schema 2 replaced `input` and `output` with the explicit text fields and added `audio_input`. Read either complete layout. A missing audio rate is unknown. Rows with only `estimated_cost`, including live transcription and translation, support duration estimates alone. Skip unfamiliar or partial layouts and report unavailable costs. Readers expecting only the legacy keys must update before using split rates.
+
 ### GPT-Live session duration
 
-For GPT-Live voice sessions, `prices.standard.default.active_rate` and `standby_rate` are USD per minute. OpenAI bills by the second. Count standby seconds only while a WebRTC session has paused inference. The `session.paused` and `session.resumed` events mark the interval. Silence alone does not establish a pause. [Official pricing](https://developers.openai.com/api/docs/pricing#live-session-duration) · [Session guide](https://developers.openai.com/api/docs/guides/live-conversations#managing-idle-sessions)
+Read the rates from `prices.standard.default` in USD per minute. For sessions with `session_billing.version: 1`, count seconds in three mutually exclusive states.
 
-The model's `session_billing` descriptor specifies the unit, increment, and conditions used to select those rates.
+| Seconds | Rate | Condition |
+| --- | --- | --- |
+| A | `active_rate` | Active audio without caller video |
+| V | `active_audio_and_video_rate` | Active while the caller shares video, when this field is present |
+| S | `standby_rate` | Paused WebRTC inference between `session.paused` and `session.resumed`. Silence alone does not qualify. |
 
-```json
-{
-  "version": 1,
-  "currency": "USD",
-  "rate_unit": "minute",
-  "billing_increment_seconds": 1,
-  "standby_requires": {"transport": "webrtc", "inference": "paused"}
-}
-```
+Session cost in USD is `(A × active_rate + V × active_audio_and_video_rate + S × standby_rate) / 60`. If active time includes video, subtract V from it to get A. Omit the video term for audio-only sessions. Add backend model and tool charges separately. [Official pricing](https://developers.openai.com/api/docs/pricing#live-session-duration) · [Session guide](https://developers.openai.com/api/docs/guides/live-conversations#managing-idle-sessions)
 
-For known durations, the estimated cost is `(active_seconds × active_rate + standby_seconds × standby_rate) / 60`. At $0.05 and $0.02 per minute, 30 active seconds followed by 30 eligible standby seconds cost $0.035. If the session state is unknown, report the exact cost as unavailable. An active-rate estimate for the full duration is an upper bound.
+For GPT-Live-1.2 the $0.07 video rate already includes $0.05 for audio. The extra $0.02 per minute applies only during caller video. Two active minutes including one video minute cost $0.12. Another 30 seconds in eligible standby at $0.02 per minute bring the session to $0.13. [OpenAI cost example](https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live#estimate-conversation-costs)
 
-Catalog schema 2 retains `price_per_minute` as an alias of `active_rate` on these rows. Historical single-rate rows contain only `price_per_minute`. An intermediate schema-2 publication contains the two named rates without the alias or descriptor. Readers that require an exact set of fields must recognize these layouts before refreshing the catalog. Other per-minute models retain their own descriptors.
+If video duration or standby eligibility is unknown, exact session cost is unavailable. For a conservative session-only upper bound, multiply the total minutes by the highest applicable published rate, including video where supported. If video was used and no combined rate is available, report the estimate as unavailable.
+
+Schema 2 retains `price_per_minute` as an alias of `active_rate` on qualified rows. Historical flat rows only have `price_per_minute`. Transitional rows only have `active_rate` and `standby_rate`. Qualified rows add the alias and `session_billing` with USD, minute units, one-second increments and the paused WebRTC condition. The combined video rate is optional on qualified rows. Readers that cannot distinguish video must skip video-capable rows or report session cost as unavailable.
 
 ## Compatibility and change detection
 
 Use a consumer that supports schema 2, timestamp-free model records, and the
 published duration descriptors. Codex Pooler introduced timestamp-free records
 in importer format revision 3 and also accepts legacy catalogs without
-`schema_version`. A Pooler build that recognizes only the single-rate GPT-Live
-row rejects a refresh containing the two-rate layout. Update to a build that
-validates both layouts before refreshing. [Pooler importer change](https://github.com/icoretech/codex-pooler/commit/01be430c8924275c9481d61c3c48dded83f306bd)
+`schema_version`. For catalogs containing split transcription or combined video rates, use a build with [media descriptor support](https://github.com/icoretech/codex-pooler/commit/cd03ada03cab5553c16ad330bd97fd1cf4c7634a). Earlier strict readers can reject the entire refresh. Pooler validates these records and excludes them from generic token snapshots.
 
 For compatibility, that importer permits legacy or transitional model timestamps
 only when they are valid, nonblank, and equal to root `generated_at`; explicit
